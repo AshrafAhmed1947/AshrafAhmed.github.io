@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashraf Ahmed | Photonics and RF engineering</title>
+<meta name="description" content="Ashraf Ahmed, Electrical and Electronic Engineering undergraduate at Southeast University, Dhaka, working on photonic crystal fibers for supercontinuum generation and microstrip patch antennas.">
+<meta property="og:title" content="Ashraf Ahmed | Photonics and RF engineering">
+<meta property="og:description" content="Photonic crystal fibers, supercontinuum generation and microstrip antennas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ashrafahmed1947.github.io/">
+<meta property="og:image" content="https://ashrafahmed1947.github.io/profile.jpg">
+
+<!-- Favicon: fiber cross-section, a solid core inside one ring of air holes -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%238a1c3c'/%3E%3Cg fill='white'%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Ccircle cx='51' cy='32' r='6.5' opacity='.6'/%3E%3Ccircle cx='13' cy='32' r='6.5' opacity='.6'/%3E%3Ccircle cx='41.5' cy='15.5' r='6.5' opacity='.6'/%3E%3Ccircle cx='22.5' cy='15.5' r='6.5' opacity='.6'/%3E%3Ccircle cx='41.5' cy='48.5' r='6.5' opacity='.6'/%3E%3Ccircle cx='22.5' cy='48.5' r='6.5' opacity='.6'/%3E%3C/g%3E%3C/svg%3E">
+
+<style>
+  @font-face { font-family: 'Spectral'; font-weight: 400; font-display: swap; src: url('fonts/spectral-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Spectral'; font-weight: 600; font-display: swap; src: url('fonts/spectral-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Public Sans'; font-weight: 400; font-display: swap; src: url('fonts/public-sans-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Public Sans'; font-weight: 600; font-display: swap; src: url('fonts/public-sans-latin-600-normal.woff2') format('woff2'); }
+
+  /* Accent is the deep red of chalcogenide (As2Se3) glass. */
+  :root {
+    --paper: #ffffff;
+    --wash: #f7f4f6;
+    --ink: #261c22;
+    --muted: #695c64;
+    --rule: #e4dce1;
+    --accent: #8a1c3c;
+    --serif: 'Spectral', Georgia, 'Times New Roman', serif;
+    --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { font: 400 1rem/1.65 var(--sans); color: var(--ink); background: var(--paper); }
+  a { color: var(--accent); text-underline-offset: 3px; text-decoration-color: rgba(138, 28, 60, .35); }
+  a:hover { text-decoration-color: currentColor; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  p a, li a { overflow-wrap: anywhere; }
+  sub { font-size: .7em; line-height: 0; }
+  .wrap { max-width: 48rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Navigation */
+  nav { position: fixed; inset: 0 0 auto; z-index: 10; background: rgba(255, 255, 255, .95); border-bottom: 1px solid var(--rule); }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 3.75rem; }
+  .nav-name { font: 600 1.15rem var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .nav-links { display: flex; gap: 1.35rem; }
+  .nav-links a { font-size: .92rem; color: var(--muted); text-decoration: none; white-space: nowrap; padding: .35rem 0; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: var(--wash); border-bottom: 1px solid var(--rule); padding: 8.25rem 0 4.25rem; }
+  #fiber { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero .wrap { position: relative; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 10rem; gap: 2.75rem; align-items: start; }
+  h1 { font: 600 clamp(2.4rem, 6vw, 3.3rem)/1.08 var(--serif); letter-spacing: -.015em; margin-bottom: .6rem; }
+  .role { font-size: 1.1rem; line-height: 1.5; color: var(--muted); margin-bottom: 1.4rem; }
+  .bio p + p { margin-top: .8rem; }
+  .interests { margin: 1.3rem 0; font-size: .95rem; color: var(--muted); }
+  .interests strong { color: var(--ink); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+  .portrait { width: 10rem; height: 10rem; object-fit: cover; object-position: 50% 10%; display: block; border-radius: 50%; margin-top: .4rem; box-shadow: 0 0 0 5px var(--wash); }
+
+  /* Sections */
+  main section { padding-top: 3.75rem; }
+  h2 { font: 600 1.7rem/1.25 var(--serif); padding-bottom: .5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
+  h3 { font: 600 1.2rem/1.35 var(--serif); }
+  .meta { color: var(--muted); font-size: .93rem; margin: .25rem 0 .7rem; }
+  .item + .item { margin-top: 2.1rem; padding-top: 2.1rem; border-top: 1px solid var(--rule); }
+  .item ul { padding-left: 1.15rem; }
+  .item li { margin: .3rem 0; }
+  .item li::marker { color: var(--accent); }
+
+  .rows { list-style: none; }
+  .rows li, .rows > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .4rem 0; }
+  .rows time, .rows dt { color: var(--muted); }
+
+  figure { margin-top: 1.4rem; }
+  figure img, figure svg { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--wash); }
+  figcaption { font-size: .88rem; color: var(--muted); margin-top: .45rem; }
+  svg text { font: 400 13px var(--sans); fill: var(--muted); }
+
+  .pubs { padding-left: 1.4rem; }
+  .pubs li { padding-left: .4rem; }
+  .pubs li + li { margin-top: 1.3rem; }
+  .pubs li::marker { color: var(--muted); }
+  .pub-title { display: block; font: 400 1.12rem/1.45 var(--serif); }
+  .pub-venue { display: block; color: var(--muted); }
+  .me { font-weight: 600; }
+
+  .entry { display: flex; justify-content: space-between; align-items: baseline; gap: .1rem 1.25rem; flex-wrap: wrap; }
+  .entry + .meta { margin-bottom: 0; }
+  .when { color: var(--muted); font-size: .93rem; }
+  .role-item + .role-item { margin-top: 1.4rem; }
+
+  footer { margin-top: 4rem; padding: 2.5rem 0 3rem; background: var(--wash); border-top: 1px solid var(--rule); }
+  footer h2 { border: 0; margin-bottom: .2rem; }
+  footer .links { margin: .9rem 0 1.4rem; }
+  .small { color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 760px) {
+    .nav-inner { flex-direction: column; align-items: stretch; gap: 0; padding-top: .6rem; }
+    .nav-links { overflow-x: auto; padding-bottom: .35rem; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    html { scroll-padding-top: 6.5rem; }
+    .hero { padding: 7.25rem 0 3rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+    .portrait { order: -1; width: 8rem; height: 8rem; }
+  }
+  @media (max-width: 520px) {
+    .rows li, .rows > div { grid-template-columns: 1fr; gap: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (max-width: 520px) { svg text { font-size: 20px; } }
+  @media print { nav, #fiber { display: none; } .hero { padding-top: 1rem; } }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="#top">Ashraf Ahmed</a>
+    <div class="nav-links">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="fiber" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Ashraf Ahmed</h1>
+      <p class="role">B.Sc. in Electrical and Electronic Engineering, Southeast University, Dhaka</p>
+      <div class="bio">
+        <p>I design photonic crystal fibers for supercontinuum generation, where a narrow laser pulse broadens into a very wide band of light. My undergraduate thesis is a numerical study of dispersion engineering in a silicon nitride fiber. I also work on compact microstrip antennas for sub-6 GHz bands.</p>
+        <p>Outside research I build IoT and power electronics hardware, and I coordinate technology for the Southeast University IEEE Student Branch.</p>
+      </div>
+      <p class="interests"><strong>Research interests:</strong> photonic crystal fibers, dispersion engineering, supercontinuum generation and nonlinear optics, mid-infrared photonics, CSRR-based microstrip antennas, electromagnetic simulation.</p>
+      <p class="links">
+        <a href="mailto:ashrafahmed1947@gmail.com">ashrafahmed1947@gmail.com</a>
+        <a href="https://github.com/AshrafAhmed1947">GitHub</a>
+        <a href="https://www.linkedin.com/in/ashraf-ahmed-b9aa14243">LinkedIn</a>
+      </p>
+    </div>
+    <img class="portrait" src="profile.jpg" width="160" height="160" alt="Portrait of Ashraf Ahmed">
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="recent">
+    <h2>Recent</h2>
+    <ul class="rows">
+      <li><time datetime="2026-09">Sep 2026</time><span>Volunteered at REACT 2026, a national event with 400+ participants from 50+ universities and colleges.</span></li>
+      <li><time datetime="2026">2026</time><span>First-author paper on As<sub>2</sub>Se<sub>3</sub> photonic crystal fibers at ECCT 2026.</span></li>
+      <li><time datetime="2026">2026</time><span>Co-authored a paper on a CSRR-integrated patch antenna at <a href="https://doi.org/10.1109/MARSCON68779.2026.11823879">IEEE MARSCON 2026</a>.</span></li>
+      <li><time datetime="2026">2026</time><span>Built a 200 W IoT-enabled hybrid solar inverter.</span></li>
+      <li><time datetime="2025">2025</time><span>Runner-up, Poster Presentation 1.0, IEEE Southeast University Student Branch.</span></li>
+    </ul>
+  </section>
+
+  <section id="research">
+    <h2>Research</h2>
+
+    <article class="item">
+      <h3>Dispersion engineering in a Si<sub>3</sub>N<sub>4</sub> photonic crystal fiber</h3>
+      <p class="meta">Undergraduate thesis, ongoing</p>
+      <p>Full title: Numerical Investigation of Dispersion Engineering in a Si<sub>3</sub>N<sub>4</sub> Photonic Crystal Fiber for Ultrabroadband Supercontinuum Generation. The size and spacing of the holes around the core set the fiber's dispersion, and the dispersion controls how far the spectrum can spread.</p>
+      <figure>
+        <svg viewBox="0 0 700 220" role="img" aria-label="Schematic: a narrow input spectrum passes through a photonic crystal fiber and leaves as a broad spectrum">
+          <defs>
+            <linearGradient id="sc" x1="0" x2="1"><stop offset="0" stop-color="#5a4fb0"/><stop offset=".28" stop-color="#2f8fae"/><stop offset=".5" stop-color="#5a9e54"/><stop offset=".7" stop-color="#dba23a"/><stop offset="1" stop-color="#8a1c3c"/></linearGradient>
+          </defs>
+          <path d="M40 165H200M480 165H670" stroke="#695c64"/>
+          <path d="M40 165C100 165 108 163 114 110C117 72 119 50 120 50C121 50 123 72 126 110C132 163 140 165 200 165Z" fill="#8a1c3c"/>
+          <path d="M480 165C492 160 494 104 510 98C526 92 530 114 546 106C562 98 566 86 582 92C598 98 604 112 620 104C640 94 648 156 670 165Z" fill="url(#sc)"/>
+          <path d="M215 107H248M432 107H462" stroke="#695c64" stroke-width="1.5"/>
+          <path d="M248 107l-8-4.500v9zM462 107l-8-4.500v9z" fill="#695c64"/>
+          <circle cx="340" cy="107" r="78" fill="#fff" stroke="#8a1c3c" stroke-width="1.500"/>
+          <circle cx="340" cy="107" r="11" fill="#8a1c3c"/>
+          <g id="holes" fill="#f0e8ed" stroke="#8a1c3c"></g>
+          <text x="120" y="190" text-anchor="middle">Narrow pump spectrum</text>
+          <text x="340" y="208" text-anchor="middle">Photonic crystal fiber</text>
+          <text x="575" y="190" text-anchor="middle">Supercontinuum</text>
+        </svg>
+        <figcaption>How supercontinuum generation works. Schematic only, not simulation data.</figcaption>
+      </figure>
+      <!-- To add your own figure: upload the image next to this file and remove the comment marks.
+      <figure><img src="thesis.png" alt="Describe the figure"><figcaption>Caption</figcaption></figure>
+      -->
+    </article>
+
+    <article class="item">
+      <h3>As<sub>2</sub>Se<sub>3</sub> fibers with semi-circular air holes</h3>
+      <p class="meta">Conference paper, ECCT 2026, with Rakayet Rafi as research supervisor</p>
+      <p>A comparative design study of chalcogenide photonic crystal fibers with semi-circular air holes. It analyses how the cladding structure shapes fiber properties for broadband supercontinuum generation in the mid-infrared.</p>
+      <!-- <figure><img src="ecct.png" alt="Describe the figure"><figcaption>Caption</figcaption></figure> -->
+    </article>
+
+    <article class="item">
+      <h3>Sub-6 GHz CSRR-integrated patch antenna</h3>
+      <p class="meta">Conference paper, IEEE MARSCON 2026</p>
+      <p>Design and performance analysis of a compact microstrip patch antenna with complementary split-ring resonators (CSRR), aimed at S-band and C-band wireless applications.</p>
+      <!-- <figure><img src="antenna.png" alt="Describe the figure"><figcaption>Caption</figcaption></figure> -->
+    </article>
+  </section>
+
+  <section id="publications">
+    <h2>Conference publications</h2>
+    <ol class="pubs">
+      <li>
+        <span class="pub-title">As<sub>2</sub>Se<sub>3</sub> Photonic Crystal Fibers Design with Semi-Circular Air-Hole Geometries for Mid-Infrared Supercontinuum Generation: A Comparative Study</span>
+        <span class="me">Ashraf Ahmed</span>, Md. Ibrahim Hasan Rizve, Nicolas Biswas, M R Karim, Rakayet Rafi
+        <span class="pub-venue">International Conference on Electrical, Computer and Communication Technologies (ECCT 2026)</span>
+      </li>
+      <li>
+        <span class="pub-title">Design and Analysis of a Sub-6 GHz CSRR-Integrated Microstrip Patch Antenna for S-Band and C-Band Applications</span>
+        Sohanur Rahman Sohag, Nirzar Barua, Rahul Barua, Anoy Roy, Fahim Shahriar, <span class="me">Ashraf Ahmed</span>, Abadat Hossain
+        <span class="pub-venue">IEEE International Conference on Microwave, Antennas, RF and Sensors (MARSCON 2026)</span>
+        <a href="https://doi.org/10.1109/MARSCON68779.2026.11823879">doi.org/10.1109/MARSCON68779.2026.11823879</a>
+      </li>
+    </ol>
+  </section>
+
+  <section id="projects">
+    <h2>Engineering projects</h2>
+
+    <article class="item">
+      <div class="entry"><h3>IoT-enabled hybrid solar inverter</h3><span class="when">2026</span></div>
+      <ul>
+        <li>Built a 200 W inverter that runs on solar (18 to 50 V input), 220 V grid and LiFePO<sub>4</sub> battery power, and can share the load between solar and grid at the same time.</li>
+        <li>Added overload, short-circuit and overvoltage protection.</li>
+        <li>Used Blynk Cloud for live monitoring and remote load control.</li>
+      </ul>
+      <!-- <figure><img src="inverter.jpg" alt="Describe the photo"><figcaption>Caption</figcaption></figure> -->
+    </article>
+
+    <article class="item">
+      <div class="entry"><h3>IoT home electricity monitoring and management</h3><span class="when">2025</span></div>
+      <ul>
+        <li>Measured voltage, current, power and energy use (kWh) in real time with ZMPT101B and ZMCT103C sensors.</li>
+        <li>Added detection of abnormal electrical conditions and fault protection.</li>
+        <li>Sent data through an ESP8266 to Blynk Cloud for energy tracking and remote appliance control.</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <div class="entry"><h3>200 VA multi-tap low-frequency transformer</h3><span class="when">2024</span></div>
+      <ul>
+        <li>Designed, built and tested the transformer with nine selectable outputs: 5 V to 19 V in 2 V steps, plus 220 V.</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <div class="entry"><h3>Low-cost soccer robot with relay-based H-bridge</h3><span class="when">2024</span></div>
+      <ul>
+        <li>Used a 4-channel relay module to control motor direction, which removed the need for a dedicated motor driver and cut the cost.</li>
+        <li>Adjusted speed with a voltage regulator.</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <div class="entry"><h3>IoT induction motor monitoring and protection</h3><span class="when">2023</span></div>
+      <ul>
+        <li>Tracked motor voltage, current, phase failure, temperature, vibration and RPM.</li>
+        <li>Used Blynk Cloud for live data and remote condition monitoring.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Technical skills</h2>
+    <dl class="rows">
+      <div><dt>Simulation, design</dt><dd>COMSOL Multiphysics, CST Studio Suite, ANSYS, MATLAB, AutoCAD (2D)</dd></div>
+      <div><dt>Programming</dt><dd>Python, MATLAB, C</dd></div>
+      <div><dt>Data, documents</dt><dd>Origin, SciDAVis, LaTeX, Microsoft Office</dd></div>
+      <div><dt>Planning</dt><dd>MS Project, Google Workspace</dd></div>
+      <div><dt>Languages</dt><dd>Bangla (native), English (professional), Hindi (conversational)</dd></div>
+    </dl>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="role-item">
+      <div class="entry"><h3>B.Sc. in Electrical and Electronic Engineering</h3><span class="when">2026</span></div>
+      <p class="meta">Southeast University, Dhaka. CGPA 3.11/4.00</p>
+    </div>
+    <div class="role-item">
+      <div class="entry"><h3>Higher Secondary Certificate, Science</h3><span class="when">2021</span></div>
+      <p class="meta">Uttara High School &amp; College. GPA 4.92/5.00</p>
+    </div>
+    <div class="role-item">
+      <div class="entry"><h3>Secondary School Certificate, Science</h3><span class="when">2019</span></div>
+      <p class="meta">Uttara High School &amp; College. GPA 4.44/5.00</p>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <h2>Leadership and activities</h2>
+    <div class="role-item">
+      <div class="entry"><h3>Coordinator (Technology &amp; Digital)</h3><span class="when">2025 to 2026</span></div>
+      <p class="meta">Southeast University IEEE Student Branch</p>
+    </div>
+    <div class="role-item">
+      <div class="entry"><h3>Secretary, Robotics &amp; Software</h3><span class="when">2024 to 2026</span></div>
+      <p class="meta">Southeast University EEE Club</p>
+    </div>
+    <div class="role-item">
+      <div class="entry"><h3>Volunteer, REACT 2026</h3><span class="when">September 2026</span></div>
+      <p class="meta">IEEE Southeast University Student Branch</p>
+    </div>
+    <div class="role-item">
+      <div class="entry"><h3>Organizing member, EEE Carnival Fest 2025</h3><span class="when">November 2025</span></div>
+    </div>
+    <div class="role-item">
+      <div class="entry"><h3>Southeast Bot Battle Competition</h3><span class="when">2024</span></div>
+      <p class="meta">Robotics competition, Southeast University</p>
+    </div>
+    <div class="role-item">
+      <div class="entry"><h3>Four-day microcontroller workshop</h3></div>
+      <p class="meta">Programming and hardware interfacing, Southeast University EEE Club</p>
+    </div>
+    <div class="role-item">
+      <div class="entry"><h3>Industrial visit, 230/132 kV Rampura Grid Substation</h3></div>
+      <p class="meta">Learned how a grid substation works, its main equipment and how it transmits power.</p>
+    </div>
+    <div class="role-item">
+      <div class="entry"><h3>Professional memberships</h3></div>
+      <p class="meta">IEEE (2024 to 2026) and IEEE Computer Society (2025 to 2026)</p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Email is the best way to reach me. I am based in Dhaka, Bangladesh (GMT+6).</p>
+    <p class="links">
+      <a href="mailto:ashrafahmed1947@gmail.com">ashrafahmed1947@gmail.com</a>
+      <a href="https://github.com/AshrafAhmed1947">GitHub</a>
+      <a href="https://www.linkedin.com/in/ashraf-ahmed-b9aa14243">LinkedIn</a>
+    </p>
+    <p class="small">Last updated December 2026.</p>
+  </div>
+</footer>
+
+<script>
+  // Hexagonal lattice of air holes around a missing central hole (the solid core).
+  function lattice(rings, pitch) {
+    const pts = [];
+    for (let q = -rings; q <= rings; q++)
+      for (let r = -rings; r <= rings; r++) {
+        const ring = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r));
+        if (ring && ring <= rings) pts.push([pitch * (q + r / 2), pitch * r * Math.sqrt(3) / 2, ring]);
+      }
+    return pts;
+  }
+
+  // Holes in the thesis schematic.
+  document.getElementById('holes').innerHTML = lattice(3, 21)
+    .map(([x, y]) => `<circle cx="${340 + x}" cy="${107 + y}" r="6.5"/>`).join('');
+
+  // Hero: the fiber end face. Once, on load, the light in the core broadens from a single
+  // red line into a full spectrum. Longer wavelengths reach further into the cladding.
+  (function () {
+    const cv = document.getElementById('fiber'), ctx = cv.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DURATION = 2600;
+    const BANDS = [[138, 28, 60], [214, 88, 52], [226, 168, 62], [96, 164, 92], [52, 146, 178], [96, 84, 184]];
+    let W, H, cx, cy, pitch, rings, holes, start = null;
+
+    function size() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (W > 760) {
+        const edge = Math.min(W, (W + 768) / 2);        // right edge of the text column
+        pitch = 46;
+        cx = Math.max(edge + (W - edge) * .5, W - 170);
+        cy = H * .6;
+      } else { pitch = 24; cx = W - 76; cy = 185; }
+      rings = W > 1100 ? 6 : 4; holes = lattice(rings, pitch);
+    }
+
+    function draw(p) {
+      const e = 1 - Math.pow(1 - p, 3);
+      ctx.clearRect(0, 0, W, H);
+      // Core outwards: violet to red. At p = 0 every stop is the pump's red.
+      const reach = pitch * (.8 + e * 2.7);
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, reach);
+      BANDS.forEach((c, i) => {
+        const mix = c.map((v, k) => Math.round(BANDS[0][k] + (v - BANDS[0][k]) * e));
+        const at = 1 - (i + 1) / BANDS.length;
+        grad.addColorStop(at, `rgba(${mix},${.9 - at * .72})`);
+      });
+      grad.addColorStop(1, `rgba(${BANDS[0]},0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(cx, cy, reach, 0, 7); ctx.fill();
+      for (const [x, y, ring] of holes) {
+        ctx.beginPath(); ctx.arc(cx + x, cy + y, pitch * .33, 0, 7);
+        ctx.fillStyle = '#f7f4f6'; ctx.fill();
+        ctx.strokeStyle = `rgba(138,28,60,${.5 * (1 - (ring - 1) / rings)})`; ctx.stroke();
+      }
+    }
+
+    function tick(t) {
+      if (start === null) start = t;
+      const p = Math.min(1, (t - start) / DURATION);
+      draw(p);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+
+    size();
+    if (still) draw(1); else requestAnimationFrame(tick);
+    new ResizeObserver(() => {
+      if (cv.clientWidth !== W || cv.clientHeight !== H) { size(); draw(1); }
+    }).observe(cv);
+  })();
+</script>
+</body>
+</html>
